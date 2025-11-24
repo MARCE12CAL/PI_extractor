@@ -1,4 +1,4 @@
-# 🔍 Sistema OCR - Frontend Angular
+#  Sistema OCR - Frontend Angular
 
 **Versión con Angular CLI estándar**
 
@@ -14,7 +14,7 @@ npm start
 # Se abrirá automáticamente en http://localhost:4200
 ```
 
-## ⚙️ Backend Requerido
+##  Backend Requerido
 
 Flask con CORS en http://localhost:5000
 
@@ -23,10 +23,10 @@ from flask_cors import CORS
 CORS(app)
 ```
 
-## 📦 Tecnologías
+##  Tecnologías
 
 - Angular 17.3
 - Angular CLI
 - TypeScript 5.4
 
-Desarrollado por EMPROSERVIS
+Desarrollado por EscuadronLobo
