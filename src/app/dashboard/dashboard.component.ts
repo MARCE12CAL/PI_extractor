@@ -3,11 +3,20 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../services/api.service';
 import { ScanJob, ScannedDocument, DocumentField } from '../models/types';
+import { DocumentDetailsModalComponent } from '../dashboard/modals/document-details/document-details-modal.component';
+import { ProblematicDocumentsModalComponent } from '../dashboard/modals/problematic-documents/problematic-documents-modal.component';
+import { NavbarComponent } from '../components/navbar/navbar.component';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule, 
+    FormsModule,
+    DocumentDetailsModalComponent,
+    ProblematicDocumentsModalComponent,
+    NavbarComponent
+  ],
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
@@ -152,9 +161,6 @@ export class DashboardComponent {
     }
   }
 
-  /**
-   * Exportar datos consolidados a Excel
-   */
   exportToExcel() {
     const job = this.currentJob();
     if (!job) return;
@@ -175,6 +181,10 @@ export class DashboardComponent {
     } catch (err) {
       console.error('Error al cargar documentos problemáticos:', err);
     }
+  }
+
+  closeProblematicDocs() {
+    this.problematicDocs.set([]);
   }
 
   reset() {

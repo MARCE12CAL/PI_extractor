@@ -1,0 +1,44 @@
+@if (documents().length > 0) {
+  <div class="card card-warning">
+    <div class="card-header">
+      <h3>Documentos Problemáticos ({{ documents().length }})</h3>
+    </div>
+    
+    <div class="card-body">
+      <p class="warning-message">
+        Los siguientes documentos presentan problemas que requieren atención:
+      </p>
+      
+      <div class="documents-list">
+        @for (doc of documents(); track doc.id) {
+          <div class="document-item status-error">
+            <div class="document-header">
+              <div class="document-title-section">
+                <span class="error-icon">!</span>
+                <h4>{{ getFileName(doc.file_path) }}</h4>
+              </div>
+              <div class="document-metrics">
+                <div class="metric-item">
+                  <span class="metric-label">Confianza:</span>
+                  <span class="metric-value" [class.low]="doc.confidence_score < 50">
+                    {{ doc.confidence_score | number:'1.0-1' }}%
+                  </span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">Campos vacíos:</span>
+                  <span class="metric-value warning">{{ doc.empty_fields_count }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+    
+    <div class="card-footer">
+      <button class="btn btn-secondary" (click)="onClose()">
+        Cerrar
+      </button>
+    </div>
+  </div>
+}

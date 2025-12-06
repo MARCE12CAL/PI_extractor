@@ -752,3 +752,104 @@ tr.empty td {
     width: 95%;
   }
 }
+/* Estilos para iconos SVG */
+
+/* Iconos en botones */
+.btn svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover svg {
+  transform: scale(1.1);
+}
+
+/* Iconos en info cards */
+.info-icon svg {
+  color: #3b82f6;
+  transition: all 0.3s ease;
+}
+
+.info-card:hover .info-icon svg {
+  color: #2563eb;
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Iconos en stat boxes */
+.stat-icon svg {
+  color: #6b7280;
+  transition: all 0.3s ease;
+}
+
+.stat-box:hover .stat-icon svg {
+  color: #3b82f6;
+  transform: scale(1.15);
+}
+
+/* Iconos en alert */
+.alert-icon svg {
+  flex-shrink: 0;
+}
+
+/* Iconos en error banner */
+.error-banner svg {
+  flex-shrink: 0;
+  color: #ef4444;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Animación de rotación para el icono de refresh */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.btn:active svg {
+  animation: rotate 0.5s ease-in-out;
+}
+
+/* Ajustes responsivos para iconos */
+@media (max-width: 768px) {
+  .info-icon svg {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .stat-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+/* Ajustar el contenedor principal para dejar espacio al navbar */
+.dashboard-container {
+  padding-top: 90px; /* 70px de navbar + 20px de margen */
+  min-height: 100vh;
+}
+
+/* Ajustar el header para que no tenga tanto espacio */
+.header {
+  margin-bottom: 32px;
+}
+
+.header h2 {
+  font-size: 28px;
+  color: #111827;
+  margin: 0 0 8px 0;
+  font-weight: 700;
+}
+
+/* Responsive para el espaciado del navbar */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding-top: 80px; /* 60px de navbar + 20px de margen */
+  }
+  
+  .header h2 {
+    font-size: 24px;
+  }
+}
